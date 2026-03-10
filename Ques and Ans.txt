@@ -1,0 +1,64 @@
+Q1.2
+
+Ques i. Why must initialization happen before assignment?
+Ans i. Initialization happens at the time when a variable is created and it receives its first value then itself. Assignment happens later when the variable already exists and its value is replaced. Some variables such as const variables and references must get their value at the moment of creation, therefore initialization must happen before assignment.
+
+Ques ii. When is initialization preferred over assignment?
+Ans ii. Initialization is usually preferred when variables or objects are first created. It avoids extra operations and ensures the variable begins with a correct value. It is especially important for const variables, references and class objects.
+
+Ques iii. Why references cannot be reseated but pointers can
+Ans iii. A reference becomes permanently connected to the variable it refers to during initialization. After that it cannot be changed to refer to another variable. A pointer only stores an address and that stored address can be changed later, so it can point to different variables.
+
+Ques iv. Why references cannot be NULL
+Ans iv. A reference must always refer to an existing valid variable. The language design does not allow a reference without a target variable. If null references were allowed it could create undefined behaviour when the reference is used.
+
+Q2.2
+
+Ques i. Explain how reference variables act as aliases and how that affects swapByReference()
+Ans i. A reference variable works like another name for an existing variable. It does not store a separate value but refers to the same memory location as the original variable. Because of this, any change made using the reference directly affects the original variable. In swapByReference(), the parameters are references to the actual variables passed to the function, therefore when the values are swapped inside the function the original variables are modified instead of copies.
+
+Q3.2
+
+Ques i. Two differences between pointer and reference
+
+Ans i.
+i. A pointer stores the memory address of another variable and it can later be changed to point somewhere else. A reference is an alias of an existing variable and once it is set it cannot refer to another variable.
+
+ii. A pointer can hold a NULL value meaning it may not point to anything. A reference must always refer to a valid variable from the moment it is created.
+
+Q4.3
+
+Ques i. Why constructors are not called when using malloc
+Ans i. malloc is a function from the C language which only allocates raw memory from the heap. It does not understand classes or objects in C++. Because of this it does not call constructors when memory is allocated.
+
+Ques ii. Why new is preferred in C++
+Ans ii. The new operator is designed for C++. It allocates memory and also automatically calls the constructor of the object. This ensures that the object is properly initialized.
+
+Ques iii. Difference in return types and initialization
+Ans iii. malloc returns a void pointer and normally needs to be type casted to the required type. It only allocates memory and does not initialize the object.
+new returns a pointer of the correct type and also calls the constructor, so the object becomes initialized.
+
+Ques iv. Why malloc cannot initialize complex types
+Ans iv. Complex types such as classes may contain constructors and internal logic that must run when the object is created. Since malloc only reserves memory and does not execute constructors, those types cannot be properly initialized using it.
+
+Q5.2
+
+Ques i. When does compiler generate a default constructor?
+Ans i. If the programmer does not define any constructor in a class, the compiler automatically generates a default constructor. This constructor takes no arguments and allows objects of the class to be created.
+
+Ques ii. When does it NOT generate one?
+Ans ii. If the programmer defines even one constructor inside the class, the compiler will not automatically generate a default constructor. In that situation if a default constructor is needed it must be written manually.
+
+Ques iii. Can constructors be overloaded?
+Ans iii. Yes, constructors can be overloaded. A class can contain multiple constructors with different parameter lists so that objects can be created in different ways.
+
+Q6.3
+
+Ques i. Why must const members be initialized in initializer list?
+Ans i. Const members can receive their value only once when the object is created. After that they cannot be modified. The initializer list runs before the constructor body, therefore it is the proper place to assign values to const members.
+
+Ques ii. What happens if you try to assign the value of a const member inside constructor body?
+Ans ii. The compiler will generate an error because const variables cannot be modified after initialization. Assigning a value inside the constructor body attempts to change it.
+
+Ques iii. Why is initializer list faster than assignment?
+Ans iii. When an initializer list is used the member variable is directly created with the required value. In assignment the member is first created with a default value and then another value is assigned later. Because initializer list avoids this extra step it is usually more efficient.
