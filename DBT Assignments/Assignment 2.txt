@@ -1,0 +1,13 @@
+1. CNUM
+2. 4th Column is RATING
+3. ROW is also called Record/Tuple
+	*Column is also called Field/Attribute
+4.Why isn’t it possible to see the first five rows of a table?
+
+	In relational databases:
+
+	Rows have no guaranteed order.
+
+	A table is treated like a set of records, not a numbered list.
+
+	So unless you explicitly sort the table, there is no defined “first row” or “last row.”
